@@ -58,8 +58,23 @@ Round-trip is encoded in the URL, but return-date handling is still a TODO.
 Run the example:
 > go run ./cmd/example
 
-Build the CLI:
+Build the CLI for the current platform:
 > go build -o bin/go-flights ./cmd/go-flights
+
+Cross-compile the CLI for other platforms:
+```sh
+# Linux
+GOOS=linux GOARCH=amd64 go build -o bin/go-flights-linux-amd64 ./cmd/go-flights
+GOOS=linux GOARCH=arm64 go build -o bin/go-flights-linux-arm64 ./cmd/go-flights
+
+# macOS
+GOOS=darwin GOARCH=amd64 go build -o bin/go-flights-darwin-amd64 ./cmd/go-flights
+GOOS=darwin GOARCH=arm64 go build -o bin/go-flights-darwin-arm64 ./cmd/go-flights
+
+# Windows
+GOOS=windows GOARCH=amd64 go build -o bin/go-flights-windows-amd64.exe ./cmd/go-flights
+GOOS=windows GOARCH=arm64 go build -o bin/go-flights-windows-arm64.exe ./cmd/go-flights
+```
 
 Command-line usage:
 ```sh
