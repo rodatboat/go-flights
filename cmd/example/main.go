@@ -3,8 +3,8 @@ package main
 import (
 	"fmt"
 
-	"github.com/rodatboat/go-flights/common/iata"
 	"github.com/rodatboat/go-flights/flights"
+	"github.com/rodatboat/go-flights/iata"
 )
 
 func main() {
@@ -12,7 +12,7 @@ func main() {
 	search := flights.FlightSearch{
 		Flights: []flights.Flight{
 			{
-				Date:        "2025-08-01",
+				Date:        "2027-01-01",
 				MaxStops:    3,
 				FromAirport: iata.DFW,
 				ToAirport:   iata.MIA,
@@ -24,6 +24,5 @@ func main() {
 		Options: searchOptions,
 	}
 
-	result := flights.GetFlights(search)
-	fmt.Println(result.URL)
+	fmt.Println(flights.SerializeFlightsURL(search))
 }

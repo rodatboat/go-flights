@@ -65,7 +65,7 @@ func main() {
 	iataFileContent := fmt.Sprintf(
 		`// This package contains IATA airport codes, which Google Flights API supports.
 //
-// Command: go generate ./common/iata/generate
+// Command: go generate ./iata/generate
 //
 // Generation date: %s
 //

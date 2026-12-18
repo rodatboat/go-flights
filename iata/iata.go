@@ -1,6 +1,6 @@
 // This package contains IATA airport codes, which Google Flights API supports.
 //
-// Command: go generate ./common/iata/generate
+// Command: go generate ./iata/generate
 //
 // Generation date: 2025-06-07
 //

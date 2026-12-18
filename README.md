@@ -1,21 +1,69 @@
-Re-compile Protobuf schema
+# go-flights
+
+A Go library for building [Google Flights](https://www.google.com/travel/flights) search URLs. You describe a search (airports, dates, passengers, cabin class, trip type, currency, and language), and it returns a ready-to-open Google Flights link.
+
+The `tfs` query parameter Google Flights uses is a base64-encoded protobuf payload. This package handles that encoding for you. It does not call Google or scrape results; it only produces the URL.
+
+## Install
+
+```sh
+go get github.com/rodatboat/go-flights
+```
+
+## Usage
+
+```go
+package main
+
+import (
+	"fmt"
+
+	"github.com/rodatboat/go-flights/flights"
+	"github.com/rodatboat/go-flights/iata"
+)
+
+func main() {
+	search := flights.FlightSearch{
+		Flights: []flights.Flight{
+			{
+				Date:        "2027-01-01",
+				MaxStops:    3,
+				FromAirport: iata.DFW,
+				ToAirport:   iata.MIA,
+			},
+		},
+		Passengers: flights.Passengers{Adults: 2},
+		Options:    flights.DefaultSearchOptions(), // economy, one-way, USD, English
+	}
+
+	fmt.Println(flights.SerializeFlightsURL(search))
+}
+```
+
+`DefaultSearchOptions()` returns economy class, one-way trip, USD, and English. Override any field on `SearchOptions` to change them.
+
+Airport codes come from the `iata` package (for example `iata.DFW`, `iata.MIA`).
+
+Round-trip is encoded in the URL, but return-date handling is still a TODO.
+
+## Layout
+
+- `flights/`: public API. Search types, passenger and cabin options, and the URL builder (`SerializeFlightsURL`).
+- `iata/`: IATA airport codes. Generated from `iata/generate/airports.csv`.
+- `internal/`: protobuf schema for the Google Flights `tfs` payload. Generated.
+- `cmd/example/`: runnable example.
+
+## Development
+
+Run the example:
+> go run ./cmd/example
+
+Re-compile the Protobuf schema:
 > go generate ./internal/generate
 
 Re-compile IATA codes:
-> go generate ./common/iata/generate
+> go generate ./iata/generate
 
-Both
-> go generate ./internal ./common/iata/generate
+Both:
+> go generate ./internal ./iata/generate
 
-Build
-> go build -o bin/
-
-User
-```Go
-package main
-func main(){}
-```
-
-TODO:
-1. Add API call to return JSON data
-2. Add price graph functionality
