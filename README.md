@@ -58,6 +58,16 @@ Round-trip is encoded in the URL, but return-date handling is still a TODO.
 Run the example:
 > go run ./cmd/example
 
+Build the CLI:
+> go build -o bin/go-flights ./cmd/go-flights
+
+Command-line usage:
+```sh
+go-flights -from DFW -to MIA -date 2027-01-01 -adults 2
+```
+
+Run `go-flights -h` for all flags (cabin class, trip type, children and infants, airlines, currency, and language).
+
 Re-compile the Protobuf schema:
 > go generate ./internal/generate
 
