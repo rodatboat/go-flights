@@ -64,6 +64,7 @@ Build the CLI:
 Command-line usage:
 ```sh
 go-flights -from DFW -to MIA -date 2027-01-01 -adults 2
+go-flights -from DFW -to MIA -date 2027-01-01 -return 2027-01-08 -adults 2
 ```
 
 Run `go-flights -h` for all flags (cabin class, trip type, children and infants, airlines, currency, and language).

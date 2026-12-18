@@ -44,12 +44,13 @@ func run(args []string, stdout io.Writer) error {
 	from := fs.String("from", "", "departure airport IATA code (required), e.g. DFW")
 	to := fs.String("to", "", "arrival airport IATA code (required), e.g. MIA")
 	date := fs.String("date", "", "departure date as YYYY-MM-DD (required)")
+	returnDate := fs.String("return", "", "return date as YYYY-MM-DD; adds a return leg and implies round-trip")
 	adults := fs.Int("adults", 1, "number of adults")
 	children := fs.Int("children", 0, "number of children")
 	infantsInSeat := fs.Int("infants-in-seat", 0, "number of infants in seat")
 	infantsOnLap := fs.Int("infants-on-lap", 0, "number of infants on lap")
 	class := fs.String("class", "economy", "cabin class: economy, premium-economy, business, first")
-	trip := fs.String("trip", "one-way", "trip type: one-way, round-trip")
+	trip := fs.String("trip", "", "trip type: one-way or round-trip (default one-way, or round-trip when -return is set)")
 	maxStops := fs.Int("max-stops", 3, "maximum number of stops")
 	airlines := fs.String("airlines", "", "comma-separated airline codes, e.g. AA,DL")
 	curr := fs.String("currency", "USD", "ISO 4217 currency code, e.g. USD")
@@ -72,8 +73,47 @@ func run(args []string, stdout io.Writer) error {
 	if err != nil {
 		return err
 	}
-	if _, err := time.Parse(time.DateOnly, *date); err != nil {
+	departureDate, err := time.Parse(time.DateOnly, *date)
+	if err != nil {
 		return fmt.Errorf("-date must be YYYY-MM-DD: %w", err)
+	}
+	flightsList := []flights.Flight{
+		{
+			Date:        *date,
+			MaxStops:    int32(*maxStops),
+			Airlines:    parseAirlines(*airlines),
+			FromAirport: departure,
+			ToAirport:   arrival,
+		},
+	}
+
+	tripType := flights.OneWay
+	switch {
+	case *returnDate != "":
+		returnParsed, err := time.Parse(time.DateOnly, *returnDate)
+		if err != nil {
+			return fmt.Errorf("-return must be YYYY-MM-DD: %w", err)
+		}
+		if returnParsed.Before(departureDate) {
+			return errors.New("-return must not be before -date")
+		}
+		if *trip != "" && *trip != "round-trip" {
+			return fmt.Errorf("-return requires round-trip, not -trip %q", *trip)
+		}
+		tripType = flights.RoundTrip
+		flightsList = append(flightsList, flights.Flight{
+			Date:        *returnDate,
+			MaxStops:    int32(*maxStops),
+			Airlines:    parseAirlines(*airlines),
+			FromAirport: arrival,
+			ToAirport:   departure,
+		})
+	case *trip != "":
+		t, found := trips[*trip]
+		if !found {
+			return fmt.Errorf("unknown -trip %q", *trip)
+		}
+		tripType = t
 	}
 	if *adults+*children+*infantsInSeat+*infantsOnLap < 1 {
 		return errors.New("at least one passenger is required")
@@ -81,10 +121,6 @@ func run(args []string, stdout io.Writer) error {
 	cabin, ok := classes[*class]
 	if !ok {
 		return fmt.Errorf("unknown -class %q", *class)
-	}
-	tripType, ok := trips[*trip]
-	if !ok {
-		return fmt.Errorf("unknown -trip %q", *trip)
 	}
 	currencyUnit, err := currency.ParseISO(*curr)
 	if err != nil {
@@ -96,15 +132,7 @@ func run(args []string, stdout io.Writer) error {
 	}
 
 	search := flights.FlightSearch{
-		Flights: []flights.Flight{
-			{
-				Date:        *date,
-				MaxStops:    int32(*maxStops),
-				Airlines:    parseAirlines(*airlines),
-				FromAirport: departure,
-				ToAirport:   arrival,
-			},
-		},
+		Flights: flightsList,
 		Passengers: flights.Passengers{
 			Adults:       *adults,
 			Children:     *children,
