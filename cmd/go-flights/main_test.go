@@ -50,6 +50,26 @@ func TestRun(t *testing.T) {
 			args:    []string{"-from", "DFW", "-to", "MIA", "-date", "2027-01-01", "-return", "2027-01-08", "-trip", "one-way"},
 			wantErr: "-return requires round-trip",
 		},
+		{
+			name:    "time windows, sort, and mode are encoded",
+			args:    []string{"-from", "DFW", "-to", "MIA", "-date", "2027-01-01", "-adults", "2", "-depart-from", "6", "-depart-to", "20", "-arrive-to", "22", "-sort", "price", "-mode", "cheapest"},
+			wantURL: "https://www.google.com/travel/flights/search?tfs=GiQSCjIwMjctMDEtMDEoA0AGSBNQAFgVagUSA0RGV3IFEgNNSUFCAgEBSAGYAQI&tfu=EgYIAiACKAg&curr=USD&hl=en",
+		},
+		{
+			name:    "rejects departure hour out of range",
+			args:    []string{"-from", "DFW", "-to", "MIA", "-date", "2027-01-01", "-depart-to", "25"},
+			wantErr: "-depart-to must be an hour from 1 to 24",
+		},
+		{
+			name:    "rejects time window that ends before it starts",
+			args:    []string{"-from", "DFW", "-to", "MIA", "-date", "2027-01-01", "-arrive-from", "20", "-arrive-to", "6"},
+			wantErr: "-arrive-from must be before -arrive-to",
+		},
+		{
+			name:    "rejects unknown sort",
+			args:    []string{"-from", "DFW", "-to", "MIA", "-date", "2027-01-01", "-sort", "fastest"},
+			wantErr: "unknown -sort",
+		},
 	}
 
 	for _, tt := range tests {

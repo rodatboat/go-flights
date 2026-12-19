@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"strconv"
 	"strings"
 	"time"
 
@@ -25,6 +26,20 @@ var classes = map[string]flights.Class{
 var trips = map[string]flights.Trip{
 	"one-way":    flights.OneWay,
 	"round-trip": flights.RoundTrip,
+}
+
+var sorts = map[string]flights.Sort{
+	"top-flights": flights.SortTopFlights,
+	"price":       flights.SortPrice,
+	"departure":   flights.SortDepartureTime,
+	"arrival":     flights.SortArrivalTime,
+	"duration":    flights.SortDuration,
+	"emissions":   flights.SortEmissions,
+}
+
+var modes = map[string]flights.SearchMode{
+	"best":     flights.Best,
+	"cheapest": flights.Cheapest,
 }
 
 func main() {
@@ -53,6 +68,12 @@ func run(args []string, stdout io.Writer) error {
 	trip := fs.String("trip", "", "trip type: one-way or round-trip (default one-way, or round-trip when -return is set)")
 	maxStops := fs.Int("max-stops", 3, "maximum number of stops")
 	airlines := fs.String("airlines", "", "comma-separated airline codes, e.g. AA,DL")
+	departFrom := fs.String("depart-from", "", "earliest departure hour, 0-23, e.g. 6 for 6 AM")
+	departTo := fs.String("depart-to", "", "latest departure hour, 1-24, e.g. 20 for 8 PM")
+	arriveFrom := fs.String("arrive-from", "", "earliest arrival hour, 0-23, e.g. 8 for 8 AM")
+	arriveTo := fs.String("arrive-to", "", "latest arrival hour, 1-24, e.g. 22 for 10 PM")
+	sort := fs.String("sort", "", "result order: top-flights, price, departure, arrival, duration, emissions (default: Google's order)")
+	mode := fs.String("mode", "", "result tab: best or cheapest (default: Google's default tab)")
 	curr := fs.String("currency", "USD", "ISO 4217 currency code, e.g. USD")
 	lang := fs.String("lang", "en", "language tag, e.g. en, es")
 	fs.Usage = func() {
@@ -77,13 +98,23 @@ func run(args []string, stdout io.Writer) error {
 	if err != nil {
 		return fmt.Errorf("-date must be YYYY-MM-DD: %w", err)
 	}
+	departureWindow, err := parseTimeWindow("-depart", *departFrom, *departTo)
+	if err != nil {
+		return err
+	}
+	arrivalWindow, err := parseTimeWindow("-arrive", *arriveFrom, *arriveTo)
+	if err != nil {
+		return err
+	}
 	flightsList := []flights.Flight{
 		{
-			Date:        *date,
-			MaxStops:    int32(*maxStops),
-			Airlines:    parseAirlines(*airlines),
-			FromAirport: departure,
-			ToAirport:   arrival,
+			Date:          *date,
+			MaxStops:      int32(*maxStops),
+			Airlines:      parseAirlines(*airlines),
+			DepartureTime: departureWindow,
+			ArrivalTime:   arrivalWindow,
+			FromAirport:   departure,
+			ToAirport:     arrival,
 		},
 	}
 
@@ -102,11 +133,13 @@ func run(args []string, stdout io.Writer) error {
 		}
 		tripType = flights.RoundTrip
 		flightsList = append(flightsList, flights.Flight{
-			Date:        *returnDate,
-			MaxStops:    int32(*maxStops),
-			Airlines:    parseAirlines(*airlines),
-			FromAirport: arrival,
-			ToAirport:   departure,
+			Date:          *returnDate,
+			MaxStops:      int32(*maxStops),
+			Airlines:      parseAirlines(*airlines),
+			DepartureTime: departureWindow,
+			ArrivalTime:   arrivalWindow,
+			FromAirport:   arrival,
+			ToAirport:     departure,
 		})
 	case *trip != "":
 		t, found := trips[*trip]
@@ -121,6 +154,22 @@ func run(args []string, stdout io.Writer) error {
 	cabin, ok := classes[*class]
 	if !ok {
 		return fmt.Errorf("unknown -class %q", *class)
+	}
+	var sortMode flights.Sort
+	if *sort != "" {
+		s, found := sorts[*sort]
+		if !found {
+			return fmt.Errorf("unknown -sort %q", *sort)
+		}
+		sortMode = s
+	}
+	var searchMode flights.SearchMode
+	if *mode != "" {
+		m, found := modes[*mode]
+		if !found {
+			return fmt.Errorf("unknown -mode %q", *mode)
+		}
+		searchMode = m
 	}
 	currencyUnit, err := currency.ParseISO(*curr)
 	if err != nil {
@@ -140,15 +189,55 @@ func run(args []string, stdout io.Writer) error {
 			InfantOnLap:  *infantsOnLap,
 		},
 		Options: flights.SearchOptions{
-			Class:    cabin,
-			Trip:     tripType,
-			Currency: currencyUnit,
-			Language: langTag,
+			Class:      cabin,
+			Trip:       tripType,
+			Sort:       sortMode,
+			SearchMode: searchMode,
+			Currency:   currencyUnit,
+			Language:   langTag,
 		},
 	}
 
 	_, err = fmt.Fprintln(stdout, flights.SerializeFlightsURL(search))
 	return err
+}
+
+// parseTimeWindow builds a time window from visible "from" and "to" hour bounds.
+// A missing bound defaults to the start or end of the day. It returns nil when
+// neither bound is set. The "to" hour is the visible upper bound, so it is
+// stored as the last included hour (-depart-to 20 encodes 19).
+func parseTimeWindow(flagPrefix, from, to string) (*flights.TimeWindow, error) {
+	if from == "" && to == "" {
+		return nil, nil
+	}
+	start, end := 0, 24
+	if from != "" {
+		h, err := parseHour(flagPrefix+"-from", from, 0, 23)
+		if err != nil {
+			return nil, err
+		}
+		start = h
+	}
+	if to != "" {
+		h, err := parseHour(flagPrefix+"-to", to, 1, 24)
+		if err != nil {
+			return nil, err
+		}
+		end = h
+	}
+	if start >= end {
+		return nil, fmt.Errorf("%s-from must be before %s-to", flagPrefix, flagPrefix)
+	}
+	return &flights.TimeWindow{StartHour: start, EndHour: end - 1}, nil
+}
+
+// parseHour parses an hour in the inclusive range [minHour, maxHour].
+func parseHour(flagName, value string, minHour, maxHour int) (int, error) {
+	hour, err := strconv.Atoi(strings.TrimSpace(value))
+	if err != nil || hour < minHour || hour > maxHour {
+		return 0, fmt.Errorf("%s must be an hour from %d to %d, got %q", flagName, minHour, maxHour, value)
+	}
+	return hour, nil
 }
 
 // parseAirport validates a 3-letter IATA code and returns it in upper case.

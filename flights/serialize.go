@@ -1,24 +1,35 @@
 package flights
 
-import "github.com/rodatboat/go-flights/internal"
+import (
+	"github.com/rodatboat/go-flights/internal"
+	"google.golang.org/protobuf/proto"
+)
 
 func serializeFlights(flights []Flight) []*internal.Flight {
 	serializedFlights := make([]*internal.Flight, 0, len(flights))
 	for idx, _ := range flights {
 		currFlight := flights[idx]
-		serializedFlights = append(serializedFlights,
-			&internal.Flight{
-				Date:     currFlight.Date,
-				MaxStops: &currFlight.MaxStops,
+		serialized := &internal.Flight{
+			Date:     currFlight.Date,
+			MaxStops: &currFlight.MaxStops,
 
-				Airlines: currFlight.Airlines,
-				FromAirport: &internal.Airport{
-					Name: string(currFlight.FromAirport),
-				},
-				ToAirport: &internal.Airport{
-					Name: string(currFlight.ToAirport),
-				},
-			})
+			Airlines: currFlight.Airlines,
+			FromAirport: &internal.Airport{
+				Name: string(currFlight.FromAirport),
+			},
+			ToAirport: &internal.Airport{
+				Name: string(currFlight.ToAirport),
+			},
+		}
+		if window := currFlight.DepartureTime; window != nil {
+			serialized.DepartureStartHour = proto.Uint32(uint32(window.StartHour))
+			serialized.DepartureEndHourInclusive = proto.Uint32(uint32(window.EndHour))
+		}
+		if window := currFlight.ArrivalTime; window != nil {
+			serialized.ArrivalStartHour = proto.Uint32(uint32(window.StartHour))
+			serialized.ArrivalEndHourInclusive = proto.Uint32(uint32(window.EndHour))
+		}
+		serializedFlights = append(serializedFlights, serialized)
 	}
 	return serializedFlights
 }

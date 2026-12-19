@@ -21,6 +21,116 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type SortMode int32
+
+const (
+	SortMode_SORT_DEFAULT        SortMode = 0
+	SortMode_SORT_TOP_FLIGHTS    SortMode = 1
+	SortMode_SORT_PRICE          SortMode = 2
+	SortMode_SORT_DEPARTURE_TIME SortMode = 3
+	SortMode_SORT_ARRIVAL_TIME   SortMode = 4
+	SortMode_SORT_DURATION       SortMode = 5
+	SortMode_SORT_EMISSIONS      SortMode = 6
+)
+
+// Enum value maps for SortMode.
+var (
+	SortMode_name = map[int32]string{
+		0: "SORT_DEFAULT",
+		1: "SORT_TOP_FLIGHTS",
+		2: "SORT_PRICE",
+		3: "SORT_DEPARTURE_TIME",
+		4: "SORT_ARRIVAL_TIME",
+		5: "SORT_DURATION",
+		6: "SORT_EMISSIONS",
+	}
+	SortMode_value = map[string]int32{
+		"SORT_DEFAULT":        0,
+		"SORT_TOP_FLIGHTS":    1,
+		"SORT_PRICE":          2,
+		"SORT_DEPARTURE_TIME": 3,
+		"SORT_ARRIVAL_TIME":   4,
+		"SORT_DURATION":       5,
+		"SORT_EMISSIONS":      6,
+	}
+)
+
+func (x SortMode) Enum() *SortMode {
+	p := new(SortMode)
+	*p = x
+	return p
+}
+
+func (x SortMode) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (SortMode) Descriptor() protoreflect.EnumDescriptor {
+	return file_schema_proto_enumTypes[0].Descriptor()
+}
+
+func (SortMode) Type() protoreflect.EnumType {
+	return &file_schema_proto_enumTypes[0]
+}
+
+func (x SortMode) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use SortMode.Descriptor instead.
+func (SortMode) EnumDescriptor() ([]byte, []int) {
+	return file_schema_proto_rawDescGZIP(), []int{0}
+}
+
+type SearchMode int32
+
+const (
+	SearchMode_SEARCH_MODE_UNKNOWN  SearchMode = 0
+	SearchMode_SEARCH_MODE_BEST     SearchMode = 1
+	SearchMode_SEARCH_MODE_CHEAPEST SearchMode = 2
+)
+
+// Enum value maps for SearchMode.
+var (
+	SearchMode_name = map[int32]string{
+		0: "SEARCH_MODE_UNKNOWN",
+		1: "SEARCH_MODE_BEST",
+		2: "SEARCH_MODE_CHEAPEST",
+	}
+	SearchMode_value = map[string]int32{
+		"SEARCH_MODE_UNKNOWN":  0,
+		"SEARCH_MODE_BEST":     1,
+		"SEARCH_MODE_CHEAPEST": 2,
+	}
+)
+
+func (x SearchMode) Enum() *SearchMode {
+	p := new(SearchMode)
+	*p = x
+	return p
+}
+
+func (x SearchMode) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (SearchMode) Descriptor() protoreflect.EnumDescriptor {
+	return file_schema_proto_enumTypes[1].Descriptor()
+}
+
+func (SearchMode) Type() protoreflect.EnumType {
+	return &file_schema_proto_enumTypes[1]
+}
+
+func (x SearchMode) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use SearchMode.Descriptor instead.
+func (SearchMode) EnumDescriptor() ([]byte, []int) {
+	return file_schema_proto_rawDescGZIP(), []int{1}
+}
+
 type Passenger int32
 
 const (
@@ -60,11 +170,11 @@ func (x Passenger) String() string {
 }
 
 func (Passenger) Descriptor() protoreflect.EnumDescriptor {
-	return file_schema_proto_enumTypes[0].Descriptor()
+	return file_schema_proto_enumTypes[2].Descriptor()
 }
 
 func (Passenger) Type() protoreflect.EnumType {
-	return &file_schema_proto_enumTypes[0]
+	return &file_schema_proto_enumTypes[2]
 }
 
 func (x Passenger) Number() protoreflect.EnumNumber {
@@ -73,7 +183,7 @@ func (x Passenger) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use Passenger.Descriptor instead.
 func (Passenger) EnumDescriptor() ([]byte, []int) {
-	return file_schema_proto_rawDescGZIP(), []int{0}
+	return file_schema_proto_rawDescGZIP(), []int{2}
 }
 
 type Class int32
@@ -115,11 +225,11 @@ func (x Class) String() string {
 }
 
 func (Class) Descriptor() protoreflect.EnumDescriptor {
-	return file_schema_proto_enumTypes[1].Descriptor()
+	return file_schema_proto_enumTypes[3].Descriptor()
 }
 
 func (Class) Type() protoreflect.EnumType {
-	return &file_schema_proto_enumTypes[1]
+	return &file_schema_proto_enumTypes[3]
 }
 
 func (x Class) Number() protoreflect.EnumNumber {
@@ -128,7 +238,7 @@ func (x Class) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use Class.Descriptor instead.
 func (Class) EnumDescriptor() ([]byte, []int) {
-	return file_schema_proto_rawDescGZIP(), []int{1}
+	return file_schema_proto_rawDescGZIP(), []int{3}
 }
 
 type Trip int32
@@ -164,11 +274,11 @@ func (x Trip) String() string {
 }
 
 func (Trip) Descriptor() protoreflect.EnumDescriptor {
-	return file_schema_proto_enumTypes[2].Descriptor()
+	return file_schema_proto_enumTypes[4].Descriptor()
 }
 
 func (Trip) Type() protoreflect.EnumType {
-	return &file_schema_proto_enumTypes[2]
+	return &file_schema_proto_enumTypes[4]
 }
 
 func (x Trip) Number() protoreflect.EnumNumber {
@@ -177,7 +287,7 @@ func (x Trip) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use Trip.Descriptor instead.
 func (Trip) EnumDescriptor() ([]byte, []int) {
-	return file_schema_proto_rawDescGZIP(), []int{2}
+	return file_schema_proto_rawDescGZIP(), []int{4}
 }
 
 type Airport struct {
@@ -225,14 +335,21 @@ func (x *Airport) GetName() string {
 }
 
 type Flight struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Date          string                 `protobuf:"bytes,2,opt,name=date,proto3" json:"date,omitempty"`
-	MaxStops      *int32                 `protobuf:"varint,5,opt,name=maxStops,proto3,oneof" json:"maxStops,omitempty"`
-	Airlines      []string               `protobuf:"bytes,6,rep,name=airlines,proto3" json:"airlines,omitempty"`
-	FromAirport   *Airport               `protobuf:"bytes,13,opt,name=fromAirport,proto3" json:"fromAirport,omitempty"`
-	ToAirport     *Airport               `protobuf:"bytes,14,opt,name=toAirport,proto3" json:"toAirport,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	Date     string                 `protobuf:"bytes,2,opt,name=date,proto3" json:"date,omitempty"`
+	MaxStops *int32                 `protobuf:"varint,5,opt,name=maxStops,proto3,oneof" json:"maxStops,omitempty"`
+	Airlines []string               `protobuf:"bytes,6,rep,name=airlines,proto3" json:"airlines,omitempty"`
+	// Time windows use whole-hour 24-hour buckets. Start fields are the visible
+	// start hour; the end field is the last included bucket, so a visible
+	// "until 8 PM" bound is encoded as 19. Omitted = no filter.
+	DepartureStartHour        *uint32  `protobuf:"varint,8,opt,name=departureStartHour,proto3,oneof" json:"departureStartHour,omitempty"`
+	DepartureEndHourInclusive *uint32  `protobuf:"varint,9,opt,name=departureEndHourInclusive,proto3,oneof" json:"departureEndHourInclusive,omitempty"`
+	ArrivalStartHour          *uint32  `protobuf:"varint,10,opt,name=arrivalStartHour,proto3,oneof" json:"arrivalStartHour,omitempty"`
+	ArrivalEndHourInclusive   *uint32  `protobuf:"varint,11,opt,name=arrivalEndHourInclusive,proto3,oneof" json:"arrivalEndHourInclusive,omitempty"`
+	FromAirport               *Airport `protobuf:"bytes,13,opt,name=fromAirport,proto3" json:"fromAirport,omitempty"`
+	ToAirport                 *Airport `protobuf:"bytes,14,opt,name=toAirport,proto3" json:"toAirport,omitempty"`
+	unknownFields             protoimpl.UnknownFields
+	sizeCache                 protoimpl.SizeCache
 }
 
 func (x *Flight) Reset() {
@@ -286,6 +403,34 @@ func (x *Flight) GetAirlines() []string {
 	return nil
 }
 
+func (x *Flight) GetDepartureStartHour() uint32 {
+	if x != nil && x.DepartureStartHour != nil {
+		return *x.DepartureStartHour
+	}
+	return 0
+}
+
+func (x *Flight) GetDepartureEndHourInclusive() uint32 {
+	if x != nil && x.DepartureEndHourInclusive != nil {
+		return *x.DepartureEndHourInclusive
+	}
+	return 0
+}
+
+func (x *Flight) GetArrivalStartHour() uint32 {
+	if x != nil && x.ArrivalStartHour != nil {
+		return *x.ArrivalStartHour
+	}
+	return 0
+}
+
+func (x *Flight) GetArrivalEndHourInclusive() uint32 {
+	if x != nil && x.ArrivalEndHourInclusive != nil {
+		return *x.ArrivalEndHourInclusive
+	}
+	return 0
+}
+
 func (x *Flight) GetFromAirport() *Airport {
 	if x != nil {
 		return x.FromAirport
@@ -300,6 +445,112 @@ func (x *Flight) GetToAirport() *Airport {
 	return nil
 }
 
+// Companion `tfu` query parameter (URL-safe base64 of this message).
+type Tfu struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	State         *TfuState              `protobuf:"bytes,2,opt,name=state,proto3" json:"state,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Tfu) Reset() {
+	*x = Tfu{}
+	mi := &file_schema_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Tfu) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Tfu) ProtoMessage() {}
+
+func (x *Tfu) ProtoReflect() protoreflect.Message {
+	mi := &file_schema_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Tfu.ProtoReflect.Descriptor instead.
+func (*Tfu) Descriptor() ([]byte, []int) {
+	return file_schema_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *Tfu) GetState() *TfuState {
+	if x != nil {
+		return x.State
+	}
+	return nil
+}
+
+type TfuState struct {
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	Sort       SortMode               `protobuf:"varint,1,opt,name=sort,proto3,enum=internal.SortMode" json:"sort,omitempty"`
+	SearchMode SearchMode             `protobuf:"varint,4,opt,name=searchMode,proto3,enum=internal.SearchMode" json:"searchMode,omitempty"`
+	// Companion value that accompanies searchMode; see the flights package.
+	SearchModeValue *uint32 `protobuf:"varint,5,opt,name=searchModeValue,proto3,oneof" json:"searchModeValue,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *TfuState) Reset() {
+	*x = TfuState{}
+	mi := &file_schema_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TfuState) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TfuState) ProtoMessage() {}
+
+func (x *TfuState) ProtoReflect() protoreflect.Message {
+	mi := &file_schema_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TfuState.ProtoReflect.Descriptor instead.
+func (*TfuState) Descriptor() ([]byte, []int) {
+	return file_schema_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *TfuState) GetSort() SortMode {
+	if x != nil {
+		return x.Sort
+	}
+	return SortMode_SORT_DEFAULT
+}
+
+func (x *TfuState) GetSearchMode() SearchMode {
+	if x != nil {
+		return x.SearchMode
+	}
+	return SearchMode_SEARCH_MODE_UNKNOWN
+}
+
+func (x *TfuState) GetSearchModeValue() uint32 {
+	if x != nil && x.SearchModeValue != nil {
+		return *x.SearchModeValue
+	}
+	return 0
+}
+
 type FlightPayload struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Data          []*Flight              `protobuf:"bytes,3,rep,name=data,proto3" json:"data,omitempty"`
@@ -312,7 +563,7 @@ type FlightPayload struct {
 
 func (x *FlightPayload) Reset() {
 	*x = FlightPayload{}
-	mi := &file_schema_proto_msgTypes[2]
+	mi := &file_schema_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -324,7 +575,7 @@ func (x *FlightPayload) String() string {
 func (*FlightPayload) ProtoMessage() {}
 
 func (x *FlightPayload) ProtoReflect() protoreflect.Message {
-	mi := &file_schema_proto_msgTypes[2]
+	mi := &file_schema_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -337,7 +588,7 @@ func (x *FlightPayload) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FlightPayload.ProtoReflect.Descriptor instead.
 func (*FlightPayload) Descriptor() ([]byte, []int) {
-	return file_schema_proto_rawDescGZIP(), []int{2}
+	return file_schema_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *FlightPayload) GetData() []*Flight {
@@ -374,21 +625,53 @@ const file_schema_proto_rawDesc = "" +
 	"\n" +
 	"\fschema.proto\x12\binternal\"\x1d\n" +
 	"\aAirport\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\"\xcc\x01\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\"\x9a\x04\n" +
 	"\x06Flight\x12\x12\n" +
 	"\x04date\x18\x02 \x01(\tR\x04date\x12\x1f\n" +
 	"\bmaxStops\x18\x05 \x01(\x05H\x00R\bmaxStops\x88\x01\x01\x12\x1a\n" +
 	"\bairlines\x18\x06 \x03(\tR\bairlines\x123\n" +
+	"\x12departureStartHour\x18\b \x01(\rH\x01R\x12departureStartHour\x88\x01\x01\x12A\n" +
+	"\x19departureEndHourInclusive\x18\t \x01(\rH\x02R\x19departureEndHourInclusive\x88\x01\x01\x12/\n" +
+	"\x10arrivalStartHour\x18\n" +
+	" \x01(\rH\x03R\x10arrivalStartHour\x88\x01\x01\x12=\n" +
+	"\x17arrivalEndHourInclusive\x18\v \x01(\rH\x04R\x17arrivalEndHourInclusive\x88\x01\x01\x123\n" +
 	"\vfromAirport\x18\r \x01(\v2\x11.internal.AirportR\vfromAirport\x12/\n" +
 	"\ttoAirport\x18\x0e \x01(\v2\x11.internal.AirportR\ttoAirportB\v\n" +
-	"\t_maxStops\"\xb5\x01\n" +
+	"\t_maxStopsB\x15\n" +
+	"\x13_departureStartHourB\x1c\n" +
+	"\x1a_departureEndHourInclusiveB\x13\n" +
+	"\x11_arrivalStartHourB\x1a\n" +
+	"\x18_arrivalEndHourInclusive\"/\n" +
+	"\x03Tfu\x12(\n" +
+	"\x05state\x18\x02 \x01(\v2\x12.internal.TfuStateR\x05state\"\xab\x01\n" +
+	"\bTfuState\x12&\n" +
+	"\x04sort\x18\x01 \x01(\x0e2\x12.internal.SortModeR\x04sort\x124\n" +
+	"\n" +
+	"searchMode\x18\x04 \x01(\x0e2\x14.internal.SearchModeR\n" +
+	"searchMode\x12-\n" +
+	"\x0fsearchModeValue\x18\x05 \x01(\rH\x00R\x0fsearchModeValue\x88\x01\x01B\x12\n" +
+	"\x10_searchModeValue\"\xb5\x01\n" +
 	"\rFlightPayload\x12$\n" +
 	"\x04data\x18\x03 \x03(\v2\x10.internal.FlightR\x04data\x123\n" +
 	"\n" +
 	"passengers\x18\b \x03(\x0e2\x13.internal.PassengerR\n" +
 	"passengers\x12%\n" +
 	"\x05class\x18\t \x01(\x0e2\x0f.internal.ClassR\x05class\x12\"\n" +
-	"\x04trip\x18\x13 \x01(\x0e2\x0e.internal.TripR\x04trip*_\n" +
+	"\x04trip\x18\x13 \x01(\x0e2\x0e.internal.TripR\x04trip*\x99\x01\n" +
+	"\bSortMode\x12\x10\n" +
+	"\fSORT_DEFAULT\x10\x00\x12\x14\n" +
+	"\x10SORT_TOP_FLIGHTS\x10\x01\x12\x0e\n" +
+	"\n" +
+	"SORT_PRICE\x10\x02\x12\x17\n" +
+	"\x13SORT_DEPARTURE_TIME\x10\x03\x12\x15\n" +
+	"\x11SORT_ARRIVAL_TIME\x10\x04\x12\x11\n" +
+	"\rSORT_DURATION\x10\x05\x12\x12\n" +
+	"\x0eSORT_EMISSIONS\x10\x06*U\n" +
+	"\n" +
+	"SearchMode\x12\x17\n" +
+	"\x13SEARCH_MODE_UNKNOWN\x10\x00\x12\x14\n" +
+	"\x10SEARCH_MODE_BEST\x10\x01\x12\x18\n" +
+	"\x14SEARCH_MODE_CHEAPEST\x10\x02*_\n" +
 	"\tPassenger\x12\x15\n" +
 	"\x11UNKNOWN_PASSENGER\x10\x00\x12\t\n" +
 	"\x05ADULT\x10\x01\x12\t\n" +
@@ -419,28 +702,35 @@ func file_schema_proto_rawDescGZIP() []byte {
 	return file_schema_proto_rawDescData
 }
 
-var file_schema_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_schema_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_schema_proto_enumTypes = make([]protoimpl.EnumInfo, 5)
+var file_schema_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
 var file_schema_proto_goTypes = []any{
-	(Passenger)(0),        // 0: internal.Passenger
-	(Class)(0),            // 1: internal.Class
-	(Trip)(0),             // 2: internal.Trip
-	(*Airport)(nil),       // 3: internal.Airport
-	(*Flight)(nil),        // 4: internal.Flight
-	(*FlightPayload)(nil), // 5: internal.FlightPayload
+	(SortMode)(0),         // 0: internal.SortMode
+	(SearchMode)(0),       // 1: internal.SearchMode
+	(Passenger)(0),        // 2: internal.Passenger
+	(Class)(0),            // 3: internal.Class
+	(Trip)(0),             // 4: internal.Trip
+	(*Airport)(nil),       // 5: internal.Airport
+	(*Flight)(nil),        // 6: internal.Flight
+	(*Tfu)(nil),           // 7: internal.Tfu
+	(*TfuState)(nil),      // 8: internal.TfuState
+	(*FlightPayload)(nil), // 9: internal.FlightPayload
 }
 var file_schema_proto_depIdxs = []int32{
-	3, // 0: internal.Flight.fromAirport:type_name -> internal.Airport
-	3, // 1: internal.Flight.toAirport:type_name -> internal.Airport
-	4, // 2: internal.FlightPayload.data:type_name -> internal.Flight
-	0, // 3: internal.FlightPayload.passengers:type_name -> internal.Passenger
-	1, // 4: internal.FlightPayload.class:type_name -> internal.Class
-	2, // 5: internal.FlightPayload.trip:type_name -> internal.Trip
-	6, // [6:6] is the sub-list for method output_type
-	6, // [6:6] is the sub-list for method input_type
-	6, // [6:6] is the sub-list for extension type_name
-	6, // [6:6] is the sub-list for extension extendee
-	0, // [0:6] is the sub-list for field type_name
+	5, // 0: internal.Flight.fromAirport:type_name -> internal.Airport
+	5, // 1: internal.Flight.toAirport:type_name -> internal.Airport
+	8, // 2: internal.Tfu.state:type_name -> internal.TfuState
+	0, // 3: internal.TfuState.sort:type_name -> internal.SortMode
+	1, // 4: internal.TfuState.searchMode:type_name -> internal.SearchMode
+	6, // 5: internal.FlightPayload.data:type_name -> internal.Flight
+	2, // 6: internal.FlightPayload.passengers:type_name -> internal.Passenger
+	3, // 7: internal.FlightPayload.class:type_name -> internal.Class
+	4, // 8: internal.FlightPayload.trip:type_name -> internal.Trip
+	9, // [9:9] is the sub-list for method output_type
+	9, // [9:9] is the sub-list for method input_type
+	9, // [9:9] is the sub-list for extension type_name
+	9, // [9:9] is the sub-list for extension extendee
+	0, // [0:9] is the sub-list for field type_name
 }
 
 func init() { file_schema_proto_init() }
@@ -449,13 +739,14 @@ func file_schema_proto_init() {
 		return
 	}
 	file_schema_proto_msgTypes[1].OneofWrappers = []any{}
+	file_schema_proto_msgTypes[3].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_schema_proto_rawDesc), len(file_schema_proto_rawDesc)),
-			NumEnums:      3,
-			NumMessages:   3,
+			NumEnums:      5,
+			NumMessages:   5,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

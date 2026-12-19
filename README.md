@@ -40,7 +40,7 @@ func main() {
 }
 ```
 
-`DefaultSearchOptions()` returns economy class, one-way trip, USD, and English. Override any field on `SearchOptions` to change them.
+`DefaultSearchOptions()` returns economy class, one-way trip, USD, and English. Override any field on `SearchOptions` to change them. `SearchOptions` also takes an optional `Sort` (for example `flights.SortPrice`) and `SearchMode` (`flights.Best` or `flights.Cheapest`). A `Flight` can set optional `DepartureTime` and `ArrivalTime` windows (`&flights.TimeWindow{StartHour: 6, EndHour: 19}` means 6 AM to 8 PM).
 
 Airport codes come from the `iata` package (for example `iata.DFW`, `iata.MIA`).
 
@@ -82,7 +82,12 @@ go-flights -from DFW -to MIA -date 2027-01-01 -adults 2
 go-flights -from DFW -to MIA -date 2027-01-01 -return 2027-01-08 -adults 2
 ```
 
-Run `go-flights -h` for all flags (cabin class, trip type, children and infants, airlines, currency, and language).
+Run `go-flights -h` for all flags (cabin class, trip type, children and infants, airlines, departure and arrival time windows, sort order, Best or Cheapest mode, currency, and language).
+
+Sort by price, limit departures to 6 AM through 8 PM, and open the Cheapest tab:
+```sh
+go-flights -from DFW -to MIA -date 2027-01-01 -adults 2 -depart-from 6 -depart-to 20 -sort price -mode cheapest
+```
 
 Re-compile the Protobuf schema:
 > go generate ./internal/generate

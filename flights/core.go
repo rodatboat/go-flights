@@ -6,10 +6,12 @@ import (
 )
 
 type SearchOptions struct {
-	Class    Class
-	Trip     Trip
-	Currency currency.Unit
-	Language language.Tag
+	Class      Class
+	Trip       Trip
+	Sort       Sort
+	SearchMode SearchMode
+	Currency   currency.Unit
+	Language   language.Tag
 }
 
 type FlightSearch struct {
@@ -31,8 +33,12 @@ func DefaultSearchOptions() SearchOptions {
 // TODO: Add logic if trip is RoundTrip, need to also search for return date & destinations.
 func SerializeFlightsURL(search FlightSearch) string {
 	tfsData := Build(search.Flights, search.Passengers, search.Options.Class, search.Options.Trip)
-	return "https://www.google.com/travel/flights/search" +
-		"?tfs=" + tfsData.ToBase64() +
+	url := "https://www.google.com/travel/flights/search" +
+		"?tfs=" + tfsData.ToBase64()
+	if tfu, ok := buildTfuBase64(search.Options.Sort, search.Options.SearchMode); ok {
+		url += "&tfu=" + tfu
+	}
+	return url +
 		"&curr=" + search.Options.Currency.String() +
 		"&hl=" + search.Options.Language.String()
 }

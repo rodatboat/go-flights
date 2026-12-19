@@ -13,8 +13,44 @@ message Flight {
     optional int32 maxStops = 5;
     repeated string airlines = 6;
 
+    // Time windows use whole-hour 24-hour buckets. Start fields are the visible
+    // start hour; the end field is the last included bucket, so a visible
+    // "until 8 PM" bound is encoded as 19. Omitted = no filter.
+    optional uint32 departureStartHour = 8;
+    optional uint32 departureEndHourInclusive = 9;
+    optional uint32 arrivalStartHour = 10;
+    optional uint32 arrivalEndHourInclusive = 11;
+
     Airport fromAirport = 13;
     Airport toAirport = 14;
+}
+
+// Companion `tfu` query parameter (URL-safe base64 of this message).
+message Tfu {
+    TfuState state = 2;
+}
+
+message TfuState {
+    SortMode sort = 1;
+    SearchMode searchMode = 4;
+    // Companion value that accompanies searchMode; see the flights package.
+    optional uint32 searchModeValue = 5;
+}
+
+enum SortMode {
+    SORT_DEFAULT = 0;
+    SORT_TOP_FLIGHTS = 1;
+    SORT_PRICE = 2;
+    SORT_DEPARTURE_TIME = 3;
+    SORT_ARRIVAL_TIME = 4;
+    SORT_DURATION = 5;
+    SORT_EMISSIONS = 6;
+}
+
+enum SearchMode {
+    SEARCH_MODE_UNKNOWN = 0;
+    SEARCH_MODE_BEST = 1;
+    SEARCH_MODE_CHEAPEST = 2;
 }
 
 enum Passenger {
